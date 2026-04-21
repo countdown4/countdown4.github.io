@@ -1,0 +1,151 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown iOS Style</title>
+
+<style>
+body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.phone-mockup {
+    text-align: center;
+}
+
+/* الساعة الكبيرة */
+.time-display {
+    font-size: 5rem;
+    font-weight: 600;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+/* الكونتينر ديال العد */
+.countdown-container {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* كل وحدة */
+.unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* الأرقام */
+.number {
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: 0.3s ease;
+}
+
+/* النص */
+.label {
+    font-size: 0.7rem;
+    opacity: 0.5;
+    margin-top: 6px;
+}
+
+/* animation خفيفة */
+.number.change {
+    transform: scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone-mockup">
+    <div class="time-display" id="clock">00:00</div>
+
+    <div class="countdown-container">
+        <div class="unit">
+            <span class="number" id="days">00</span>
+            <span class="label">Jours</span>
+        </div>
+        <div class="unit">
+            <span class="number" id="hours">00</span>
+            <span class="label">Heures</span>
+        </div>
+        <div class="unit">
+            <span class="number" id="minutes">00</span>
+            <span class="label">Min</span>
+        </div>
+        <div class="unit">
+            <span class="number" id="seconds">00</span>
+            <span class="label">Sec</span>
+        </div>
+    </div>
+</div>
+
+<script>
+const targetDate = new Date('June 4, 2026 00:00:00').getTime();
+
+function animate(id, value) {
+    const el = document.getElementById(id);
+    el.classList.add("change");
+    setTimeout(() => el.classList.remove("change"), 200);
+    el.innerText = value.toString().padStart(2, '0');
+}
+
+function updateAll() {
+    const now = new Date();
+
+    // الساعة
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').innerText = `${hh}:${mm}`;
+
+    const diff = targetDate - now.getTime();
+
+    if (diff > 0) {
+        const d = Math.floor(diff / (1000*60*60*24));
+        const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const s = Math.floor((diff % (1000*60)) / 1000);
+
+        animate("days", d);
+        animate("hours", h);
+        animate("minutes", m);
+        animate("seconds", s);
+    }
+}
+
+setInterval(updateAll, 1000);
+updateAll();
+</script>
+
+</body>
+</html><style>body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,150,255,0.2), transparent 70%);
+    top: -200px;
+    left: -200px;
+    filter: blur(80px);
+    animation: float 8s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(200px,150px); }
+}</style>
